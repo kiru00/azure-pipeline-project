@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: projectwork
+  namespace: default
+  labels:
+    app: projectwork
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: projectwork
+  template:
+    metadata:
+      labels:
+        app: projectwork
+    spec:
+      containers:
+      - name: projectwork
+        image: kiranshirageri.azurecr.io/projectwork:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 3000
+        env:
+        - name: PORT
+          value: "3000"

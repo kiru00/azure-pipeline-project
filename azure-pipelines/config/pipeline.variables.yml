@@ -1,0 +1,19 @@
+variables:
+  # Self-hosted Azure DevOps agent details
+  agentPool: 'pool1'
+  agentName: 'pipelineagent'
+
+  # Container registry service connection (Docker Registry type)
+  dockerRegistryServiceConnection: 'f69479f8-4af8-485d-aa9d-ffb178f5d5fb'
+
+  # ACR and image details
+  imageRepository: 'projectwork'
+  containerRegistry: 'kiranshirageri.azurecr.io'
+  dockerfilePath: '**/Dockerfile'
+  tag: '$(Build.BuildId)'
+
+  # Kubernetes deploy details
+  imagePullSecret: 'kiranshirageri1794a3e6-auth'
+  environmentName: 'nodekubeproject-6769.default'
+
+  kubectlVersion: 'latest'
